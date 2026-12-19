@@ -1,0 +1,151 @@
+[
+  {
+    "id": "c01", "tipo": "carrossel", "titulo": "5 dicas para ler o rótulo de um suplemento",
+    "slides": [
+      {"titulo": "5 dicas para ler o rótulo", "texto": "Antes de comprar qualquer suplemento, olhe estes pontos"},
+      {"titulo": "1. Lista de ingredientes", "texto": "Os ingredientes aparecem do que tem mais para o que tem menos"},
+      {"titulo": "2. Porção e modo de uso", "texto": "Siga sempre a porção indicada pelo fabricante"},
+      {"titulo": "3. Registro e fabricante", "texto": "Confira se o produto traz dados do fabricante e informações de contato"},
+      {"titulo": "4. Validade e lote", "texto": "Olhe a data de validade e guarde o produto como indicado"},
+      {"titulo": "5. Pergunte a quem entende", "texto": "Dúvidas? Fale com um profissional de saúde e com a nossa equipe"}
+    ],
+    "legenda": "Rótulo é informação! 📋 Salve este post para consultar na hora da compra. Qual dessas dicas você ainda não conhecia? Conta pra gente nos comentários 👇",
+    "hashtags": ["#rotulo", "#consumoconsciente", "#alimentacaosaudavel"]
+  },
+  {
+    "id": "c02", "tipo": "carrossel", "titulo": "Despensa natural: 6 itens para ter em casa",
+    "slides": [
+      {"titulo": "Despensa natural", "texto": "6 itens que facilitam uma rotina mais nutritiva"},
+      {"titulo": "Aveia em flocos", "texto": "Boa para mingau, panqueca e vitamina"},
+      {"titulo": "Chia", "texto": "Fonte de fibras. Ótima em iogurte e overnight oats"},
+      {"titulo": "Linhaça", "texto": "Fonte de fibras. Compre em grão e triture na hora"},
+      {"titulo": "Castanhas", "texto": "Um punhadinho como lanche entre as refeições"},
+      {"titulo": "Cacau em pó", "texto": "Para bolos, vitaminas e chocolate quente caseiro"},
+      {"titulo": "Chás a granel", "texto": "Camomila, hortelã, capim-limão: variedade para todo dia"}
+    ],
+    "legenda": "Uma despensa bem abastecida deixa o dia a dia mais simples 🌿 Qual desses itens não pode faltar na sua casa? Responde aqui!",
+    "hashtags": ["#despensa", "#comidadeverdade", "#receitasaudavel"]
+  },
+  {
+    "id": "c03", "tipo": "carrossel", "titulo": "Como guardar seus produtos naturais",
+    "slides": [
+      {"titulo": "Guardando do jeito certo", "texto": "Para durar mais e manter o sabor"},
+      {"titulo": "Longe da luz e do calor", "texto": "Prefira armários fechados, longe do fogão"},
+      {"titulo": "Potes bem fechados", "texto": "A umidade é inimiga de pós, sementes e chás"},
+      {"titulo": "Etiquete a data", "texto": "Anote quando abriu a embalagem"},
+      {"titulo": "Colher sempre seca", "texto": "Evita empelotar e estragar o produto"}
+    ],
+    "legenda": "Pequenos cuidados que fazem diferença 🫙 Salve para lembrar! E se tiver dúvida sobre algum produto, chama a gente no WhatsApp.",
+    "hashtags": ["#dicasdecasa", "#organizacao", "#produtosnaturais"]
+  },
+  {
+    "id": "c04", "tipo": "carrossel", "titulo": "Rotina matinal simples e leve",
+    "slides": [
+      {"titulo": "Manhã leve", "texto": "Ideias fáceis para começar bem o dia"},
+      {"titulo": "Um copo de água", "texto": "Ao acordar, antes de qualquer coisa"},
+      {"titulo": "Café da manhã colorido", "texto": "Frutas, aveia e uma fonte de proteína"},
+      {"titulo": "Movimento", "texto": "Uma caminhada curta já ajuda a despertar"},
+      {"titulo": "Um chá no meio da manhã", "texto": "Pausa gostosa e sem açúcar"}
+    ],
+    "legenda": "Sem fórmulas mágicas: constância e hábitos simples ☀️ Qual é o seu primeiro hábito do dia?",
+    "hashtags": ["#rotinasaudavel", "#bomdia", "#habitossaudaveis"]
+  },
+  {
+    "id": "c05", "tipo": "carrossel", "titulo": "Natural não é sinônimo de sem cuidado",
+    "slides": [
+      {"titulo": "Natural também pede atenção", "texto": "3 lembretes importantes"},
+      {"titulo": "1. Cada pessoa é única", "texto": "O que serve para um pode não servir para outro"},
+      {"titulo": "2. Respeite as porções", "texto": "Mais não é melhor. Siga o rótulo"},
+      {"titulo": "3. Converse com profissionais", "texto": "Nutricionistas e médicos orientam o melhor caminho para você"}
+    ],
+    "legenda": "Cuidar da alimentação é um processo individual 💚 Aqui na loja a gente ajuda você a escolher com informação, sempre.",
+    "hashtags": ["#saudeebemestar", "#informacao", "#cuidado"]
+  },
+  {
+    "id": "i01", "tipo": "imagem", "titulo": "Água primeiro 💧",
+    "slides": [{"titulo": "Água primeiro", "texto": "Beber água ao longo do dia é um dos hábitos mais simples de cuidar de você"}],
+    "legenda": "Garrafinha por perto e meta do dia definida! 💧 Marque quem precisa lembrar de beber água hoje.",
+    "hashtags": ["#hidratacao", "#aguaetudo", "#habitos"]
+  },
+  {
+    "id": "i02", "tipo": "imagem", "titulo": "Chá da tarde",
+    "slides": [{"titulo": "Pausa para o chá", "texto": "Camomila, hortelã ou capim-limão: escolha o seu e respire fundo"}],
+    "legenda": "Dez minutinhos só para você 🍵 Qual é o seu chá favorito? Responde nos comentários!",
+    "hashtags": ["#chadatarde", "#chas", "#pausa"]
+  },
+  {
+    "id": "i03", "tipo": "imagem", "titulo": "Frase de incentivo",
+    "slides": [{"titulo": "Um passo de cada vez", "texto": "Hábitos pequenos e constantes constroem uma rotina mais leve"}],
+    "legenda": "Sem pressa e sem cobrança 🌱 Compartilhe com quem está começando agora.",
+    "hashtags": ["#motivacao", "#vidaleve", "#habitos"]
+  },
+  {
+    "id": "i04", "tipo": "imagem", "titulo": "Novidade na loja",
+    "slides": [{"titulo": "Chegou novidade!", "texto": "Passe na loja ou chame no WhatsApp para conhecer"}],
+    "legenda": "Tem novidade por aqui! ✨ Chama no WhatsApp para saber mais e tirar dúvidas com a nossa equipe.",
+    "hashtags": ["#novidade", "#lojanatural", "#produtosnaturais"]
+  },
+  {
+    "id": "r01", "tipo": "reel", "titulo": "3 ideias de lanche rápido",
+    "slides": [
+      {"titulo": "3 lanches rápidos", "texto": "Prático e nutritivo"},
+      {"titulo": "Iogurte com aveia", "texto": "E frutas picadas por cima"},
+      {"titulo": "Mix de castanhas", "texto": "Um punhado entre as refeições"},
+      {"titulo": "Pasta de amendoim", "texto": "Na fruta ou na torrada integral"}
+    ],
+    "legenda": "Lanche bom não precisa dar trabalho 🥜 Qual você vai testar primeiro? Salve para depois!",
+    "hashtags": ["#lanchesaudavel", "#receitafacil", "#reels"]
+  },
+  {
+    "id": "r02", "tipo": "reel", "titulo": "Overnight oats em 1 minuto",
+    "slides": [
+      {"titulo": "Overnight oats", "texto": "Prepare à noite, coma de manhã"},
+      {"titulo": "No pote", "texto": "Aveia + leite ou bebida vegetal + chia"},
+      {"titulo": "Descanse na geladeira", "texto": "Deixe a noite toda"},
+      {"titulo": "Finalize", "texto": "Frutas e canela por cima"}
+    ],
+    "legenda": "Café da manhã pronto antes de você acordar 🌙 Manda para quem vive sem tempo de manhã!",
+    "hashtags": ["#overnightoats", "#cafedamanha", "#receitasrapidas"]
+  },
+  {
+    "id": "r03", "tipo": "reel", "titulo": "Chá gelado caseiro",
+    "slides": [
+      {"titulo": "Chá gelado caseiro", "texto": "Refrescante e sem açúcar"},
+      {"titulo": "Prepare o chá", "texto": "Hibisco ou hortelã em água quente"},
+      {"titulo": "Deixe esfriar", "texto": "Depois coloque na geladeira"},
+      {"titulo": "Sirva com gelo", "texto": "Folhinhas e rodelas de limão"}
+    ],
+    "legenda": "Perfeito para os dias quentes ☀️🧊 Qual sabor você escolheria?",
+    "hashtags": ["#chagelado", "#bebidasnaturais", "#verao"]
+  },
+  {
+    "id": "r04", "tipo": "reel", "titulo": "Vitamina de cacau com banana",
+    "slides": [
+      {"titulo": "Vitamina de cacau", "texto": "3 ingredientes"},
+      {"titulo": "Bata tudo", "texto": "1 banana + 1 colher de cacau + 200 ml de leite"},
+      {"titulo": "Prove", "texto": "Adoce com a própria banana"}
+    ],
+    "legenda": "Sobremesa que parece pecado, feita com ingredientes simples 🍫🍌 Quer a receita completa? Comenta EU QUERO!",
+    "hashtags": ["#vitamina", "#cacau", "#receitafit"]
+  },
+  {
+    "id": "s01", "tipo": "story", "titulo": "Enquete do dia",
+    "slides": [{"titulo": "Chá quente ou gelado?", "texto": "Responde pra gente 👇"}],
+    "legenda": "", "hashtags": []
+  },
+  {
+    "id": "s02", "tipo": "story", "titulo": "Fale com a gente",
+    "slides": [{"titulo": "Dúvidas sobre produtos?", "texto": "Chama no WhatsApp e a nossa equipe te ajuda"}],
+    "legenda": "", "hashtags": []
+  },
+  {
+    "id": "s03", "tipo": "story", "titulo": "Dica rápida",
+    "slides": [{"titulo": "Dica rápida", "texto": "Deixe uma garrafa de água sempre à vista"}],
+    "legenda": "", "hashtags": []
+  },
+  {
+    "id": "s04", "tipo": "story", "titulo": "Horário de atendimento",
+    "slides": [{"titulo": "Estamos abertos!", "texto": "Venha nos visitar e conhecer as novidades"}],
+    "legenda": "", "hashtags": []
+  }
+]

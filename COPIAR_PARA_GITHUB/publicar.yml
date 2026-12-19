@@ -1,0 +1,38 @@
+name: 3 - Publicar no Instagram
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"  # verifica a cada 30 minutos se há post na hora
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publicar
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Publicar o que está na hora
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: python src/publicar.py
+      - name: Registrar o que foi publicado
+        if: always()
+        run: |
+          git config user.name "robo-instagram"
+          git config user.email "robo@users.noreply.github.com"
+          mkdir -p fila && git add fila
+          git diff --staged --quiet && exit 0
+          git commit -m "Atualiza status dos posts"
+          for i in 1 2 3 4 5; do git pull --rebase -X theirs && git push && exit 0; sleep 5; done
+          exit 1

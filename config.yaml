@@ -1,0 +1,48 @@
+# ============================================================
+# CONFIGURAÇÃO DA SUA LOJA  (edite só o que estiver entre aspas)
+# ============================================================
+
+loja:
+  nome: "Estilo Saudável"           # nome da loja
+  arroba: "@lojaestilosaudavel"     # @ do Instagram
+  cidade: "Belford Roxo - RJ"
+  whatsapp: "(21) 96496-1346"       # aparece nos Stories e no fim das legendas
+  tom_de_voz: "acolhedor, simples e educativo, sem exageros"
+
+# Cores das artes (formato HEX). Já vêm em tons naturais.
+cores:
+  fundo: "#F6F1E4"        # bege claro
+  fundo_escuro: "#1F5B33" # verde escuro (círculo do logo)
+  destaque: "#F2A12E"     # laranja do sol do logo
+  texto: "#2B2B2B"
+  texto_claro: "#FFFFFF"
+
+# Quantas vezes por semana e em quais dias/horários postar (horário de Brasília)
+# tipos: carrossel | imagem | reel | story
+agenda_semanal:
+  - { dia: "segunda", hora: "11:30", tipo: "carrossel" }
+  - { dia: "terça",   hora: "18:30", tipo: "story" }
+  - { dia: "quarta",  hora: "12:00", tipo: "reel" }
+  - { dia: "sexta",   hora: "18:00", tipo: "imagem" }
+
+# Quantos dias à frente o sistema prepara de uma vez
+dias_de_antecedencia: 14
+
+# Fuso horário
+fuso: "America/Sao_Paulo"
+
+# Hashtags fixas (o sistema soma as hashtags de cada post)
+hashtags_fixas: ["#produtosnaturais", "#vidasaudavel", "#suplementos", "#bemestar"]
+
+# ------------------------------------------------------------
+# PESQUISA DE TEMAS (a IA sugere temas toda semana e você aprova no painel)
+# ------------------------------------------------------------
+pesquisa:
+  temas_por_rodada: 8          # quantos temas novos sugerir por semana
+  arquivar_apos_dias: 21       # sugestões não respondidas somem da lista depois disso
+  # Assuntos que você gosta de ver no Instagram da loja
+  assuntos_preferidos: ["chás e infusões", "rotina saudável", "alimentação natural", "novidades da loja", "dicas de uso dos produtos"]
+  # Produtos que você quer divulgar mais (ex.: "Colágeno X", "Mel orgânico")
+  produtos_em_destaque: []
+  # Assuntos que NÃO quer que apareçam
+  evitar: ["política", "religião", "comparação com concorrentes"]

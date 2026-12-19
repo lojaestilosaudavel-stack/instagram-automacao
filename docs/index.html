@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Central de Conteúdo — Instagram</title>
+<style>
+  :root {
+    --verde: #1F5B33; --verde-claro: #F2A12E; --bege: #F4EFE6; --texto: #2B2B2B;
+    --cinza: #6b6b6b; --borda: #ddd5c6; --vermelho: #b3402e; --amarelo: #c98a12; --azul: #2f6690;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         background: var(--bege); color: var(--texto); font-size: 16px; line-height: 1.45; }
+  header { background: var(--verde); color: #fff; padding: 14px 16px 0; position: sticky; top: 0; z-index: 5; }
+  header h1 { margin: 0 0 10px; font-size: 1.15rem; font-weight: 600; }
+  nav { display: flex; gap: 4px; overflow-x: auto; }
+  nav button { background: transparent; color: #dfe8d8; border: 0; padding: 10px 14px; font-size: .95rem;
+               border-radius: 10px 10px 0 0; cursor: pointer; white-space: nowrap; }
+  nav button.ativa { background: var(--bege); color: var(--verde); font-weight: 600; }
+  .contador { background: var(--verde-claro); color: #fff; border-radius: 99px; padding: 0 7px; font-size: .78rem; margin-left: 4px; }
+  main { max-width: 900px; margin: 0 auto; padding: 16px; }
+  h2 { font-size: 1.1rem; margin: 22px 0 10px; color: var(--verde); }
+  h2:first-child { margin-top: 4px; }
+  .card { background: #fff; border: 1px solid var(--borda); border-radius: 14px; padding: 14px; margin-bottom: 12px; }
+  .card h3 { margin: 4px 0 6px; font-size: 1.05rem; }
+  .meta { color: var(--cinza); font-size: .85rem; display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; }
+  .etiqueta { display: inline-block; font-size: .75rem; font-weight: 600; padding: 2px 8px; border-radius: 99px;
+              background: #e8eedf; color: var(--verde); text-transform: uppercase; letter-spacing: .02em; }
+  .etiqueta.agendado { background: #dceaf5; color: var(--azul); }
+  .etiqueta.publicado { background: #dff0d8; color: #2d6a1f; }
+  .etiqueta.erro, .etiqueta.recusado { background: #f6dcd6; color: var(--vermelho); }
+  .etiqueta.expirado { background: #eee; color: #777; }
+  .etiqueta.aguardando_aprovacao, .etiqueta.refazer { background: #fbeccd; color: #8a5a00; }
+  p { margin: 6px 0; }
+  .motivo { font-size: .9rem; color: #4d4d4d; }
+  .fontes a { font-size: .8rem; color: var(--azul); margin-right: 10px; word-break: break-all; }
+  .botoes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  button.b { border: 0; border-radius: 10px; padding: 10px 16px; font-size: .95rem; cursor: pointer; font-weight: 600; }
+  .b.ok { background: var(--verde); color: #fff; }
+  .b.sec { background: #ece6da; color: var(--texto); }
+  .b.nao { background: #fff; color: var(--vermelho); border: 1px solid #e3b9b0; }
+  .b:disabled { opacity: .5; cursor: wait; }
+  label { display: block; font-size: .85rem; font-weight: 600; margin: 10px 0 4px; color: #444; }
+  input, textarea, select { width: 100%; font: inherit; padding: 9px 10px; border: 1px solid var(--borda);
+                            border-radius: 9px; background: #fffdf9; }
+  textarea { min-height: 120px; resize: vertical; }
+  .midias { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin: 8px 0; scroll-snap-type: x mandatory; }
+  .midias img { aspect-ratio: 4 / 5; }
+  .midias.vertical img, .midias video { aspect-ratio: 9 / 16; }
+  .midias img, .midias video { flex: none; width: auto; height: 320px; border-radius: 10px; border: 1px solid var(--borda); scroll-snap-align: start; background: #eee; }
+  .alerta { background: #fdf1d8; border: 1px solid #efd193; color: #6b4a00; padding: 10px 12px; border-radius: 10px; font-size: .9rem; margin: 8px 0; }
+  .alerta.vermelho { background: #fbe3de; border-color: #ebb2a6; color: #7a2516; }
+  .vazio { color: var(--cinza); font-style: italic; padding: 6px 0 12px; }
+  .linha { display: flex; gap: 10px; flex-wrap: wrap; }
+  .linha > div { flex: 1 1 200px; }
+  .mini { display: flex; gap: 12px; align-items: flex-start; }
+  .mini img, .mini video { width: 72px; height: 90px; object-fit: cover; border-radius: 8px; border: 1px solid var(--borda); flex: none; background: #eee; }
+  .mini .corpo { flex: 1; min-width: 0; }
+  .dia { font-weight: 700; color: var(--verde); margin: 18px 0 8px; text-transform: capitalize; }
+  #aviso-topo { margin-bottom: 10px; }
+  #toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: #222; color: #fff;
+           padding: 12px 18px; border-radius: 12px; font-size: .95rem; display: none; z-index: 20; max-width: 90vw; }
+  details summary { cursor: pointer; color: var(--azul); font-size: .9rem; margin-top: 6px; }
+  code { background: #eee6d6; padding: 1px 5px; border-radius: 5px; }
+  ol li { margin-bottom: 6px; }
+  @media (max-width: 520px) { .midias img, .midias video { height: 260px; } main { padding: 12px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>🌿 Estilo Saudável — Central de Conteúdo</h1>
+  <nav id="abas">
+    <button data-aba="temas">1. Temas <span class="contador" id="n-temas" hidden></span></button>
+    <button data-aba="posts">2. Posts para aprovar <span class="contador" id="n-posts" hidden></span></button>
+    <button data-aba="agenda">3. Agenda</button>
+    <button data-aba="config">⚙️ Configurar</button>
+  </nav>
+</header>
+<main>
+  <div id="aviso-topo"></div>
+  <div id="conteudo"><p class="vazio">Carregando…</p></div>
+</main>
+<div id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+name: 1 - Pesquisar temas
+
+on:
+  schedule:
+    - cron: "0 12 * * 0"   # todo domingo, 9h de Brasília
+  workflow_dispatch:        # botão "Pesquisar novos temas agora" do painel
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pesquisar
+  cancel-in-progress: false
+
+jobs:
+  pesquisar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Pesquisar e sugerir temas
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python src/pesquisar.py
+      - name: Salvar sugestões
+        run: |
+          git config user.name "robo-instagram"
+          git config user.email "robo@users.noreply.github.com"
+          git add central
+          git diff --staged --quiet && exit 0
+          git commit -m "Novas sugestões de temas"
+          for i in 1 2 3 4 5; do git pull --rebase && git push && exit 0; sleep 5; done
+          exit 1
