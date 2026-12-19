@@ -53,7 +53,9 @@
     ]
   },
   "publicar_em": "2026-12-21T11:30:00-03:00",
-  "status": "aguardando_aprovacao",
+  "status": "agendado",
   "versao": 1,
-  "gerado_em": "2026-12-19T03:52:29+00:00"
+  "gerado_em": "2026-12-19T03:52:29+00:00",
+  "aprovado_em": "2026-12-19T04:01:40.569Z",
+  "tentativas": 0
 }
