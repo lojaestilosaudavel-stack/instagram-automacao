@@ -1,3 +1,108 @@
 {
-  "temas": []
+  "temas": [
+    {
+      "titulo": "5 dicas para ler o rótulo de um suplemento",
+      "tipo": "carrossel",
+      "descricao": "5 dicas para ler o rótulo / 1. Lista de ingredientes / 2. Porção e modo de uso / 3. Registro e fabricante",
+      "motivo": "Conteúdo pronto do banco da loja.",
+      "data_sugerida": "",
+      "fontes": [],
+      "origem": "banco",
+      "conteudo_id": "c01",
+      "id": "t20261219-01",
+      "status": "sugerido",
+      "criado_em": "2026-12-19"
+    },
+    {
+      "titulo": "Água primeiro 💧",
+      "tipo": "imagem",
+      "descricao": "Água primeiro",
+      "motivo": "Conteúdo pronto do banco da loja.",
+      "data_sugerida": "",
+      "fontes": [],
+      "origem": "banco",
+      "conteudo_id": "i01",
+      "id": "t20261219-02",
+      "status": "sugerido",
+      "criado_em": "2026-12-19"
+    },
+    {
+      "titulo": "3 ideias de lanche rápido",
+      "tipo": "reel",
+      "descricao": "3 lanches rápidos / Iogurte com aveia / Mix de castanhas / Pasta de amendoim",
+      "motivo": "Conteúdo pronto do banco da loja.",
+      "data_sugerida": "",
+      "fontes": [],
+      "origem": "banco",
+      "conteudo_id": "r01",
+      "id": "t20261219-03",
+      "status": "sugerido",
+      "criado_em": "2026-12-19"
+    },
+    {
+      "titulo": "Enquete do dia",
+      "tipo": "story",
+      "descricao": "Chá quente ou gelado?",
+      "motivo": "Conteúdo pronto do banco da loja.",
+      "data_sugerida": "",
+      "fontes": [],
+      "origem": "banco",
+      "conteudo_id": "s01",
+      "id": "t20261219-04",
+      "status": "sugerido",
+      "criado_em": "2026-12-19"
+    },
+    {
+      "titulo": "Despensa natural: 6 itens para ter em casa",
+      "tipo": "carrossel",
+      "descricao": "Despensa natural / Aveia em flocos / Chia / Linhaça",
+      "motivo": "Conteúdo pronto do banco da loja.",
+      "data_sugerida": "",
+      "fontes": [],
+      "origem": "banco",
+      "conteudo_id": "c02",
+      "id": "t20261219-05",
+      "status": "sugerido",
+      "criado_em": "2026-12-19"
+    },
+    {
+      "titulo": "Chá da tarde",
+      "tipo": "imagem",
+      "descricao": "Pausa para o chá",
+      "motivo": "Conteúdo pronto do banco da loja.",
+      "data_sugerida": "",
+      "fontes": [],
+      "origem": "banco",
+      "conteudo_id": "i02",
+      "id": "t20261219-06",
+      "status": "sugerido",
+      "criado_em": "2026-12-19"
+    },
+    {
+      "titulo": "Overnight oats em 1 minuto",
+      "tipo": "reel",
+      "descricao": "Overnight oats / No pote / Descanse na geladeira / Finalize",
+      "motivo": "Conteúdo pronto do banco da loja.",
+      "data_sugerida": "",
+      "fontes": [],
+      "origem": "banco",
+      "conteudo_id": "r02",
+      "id": "t20261219-07",
+      "status": "sugerido",
+      "criado_em": "2026-12-19"
+    },
+    {
+      "titulo": "Fale com a gente",
+      "tipo": "story",
+      "descricao": "Dúvidas sobre produtos?",
+      "motivo": "Conteúdo pronto do banco da loja.",
+      "data_sugerida": "",
+      "fontes": [],
+      "origem": "banco",
+      "conteudo_id": "s02",
+      "id": "t20261219-08",
+      "status": "sugerido",
+      "criado_em": "2026-12-19"
+    }
+  ]
 }
