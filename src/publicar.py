@@ -111,6 +111,9 @@ def main():
     if not FILA.exists():
         print("Fila vazia.")
         return 0
+    if not DRY and not (os.environ.get("IG_ACCESS_TOKEN") and os.environ.get("IG_USER_ID")):
+        print("ℹ️  Chaves do Instagram (IG_USER_ID / IG_ACCESS_TOKEN) ainda não configuradas. Nada foi publicado.")
+        return 0
     agora = datetime.now(timezone.utc)
     falhas = 0
     # Só publica o que o dono APROVOU no painel (status "agendado").
