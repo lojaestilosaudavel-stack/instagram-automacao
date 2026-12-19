@@ -62,8 +62,9 @@
       "origem": "banco",
       "conteudo_id": "c02",
       "id": "t20261219-05",
-      "status": "sugerido",
-      "criado_em": "2026-12-19"
+      "status": "aprovado",
+      "criado_em": "2026-12-19",
+      "aprovado_em": "2026-12-19T03:51:27.053Z"
     },
     {
       "titulo": "Chá da tarde",
