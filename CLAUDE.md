@@ -13,7 +13,7 @@ conteudos_prontos.json   banco com 16 conteúdos (fallback quando não há ANTHR
 central/temas.json       temas: status sugerido|aprovado|recusado|arquivado; origem ia|banco|manual
 src/comum.py             config, leitura/gravação de JSON, listar_posts, proximo_horario (slots da agenda)
 src/ia.py                Claude (claude-opus-5-5, beta messages + fallbacks, web_search_20260318, pause_turn)
-src/pesquisar.py         sugere temas (IA com busca na web; sem chave usa o banco alternando formatos)
+src/pesquisar.py         sugere temas (IA com busca na web; sem chave usa o banco alternando formatos e repete após 60 dias)
 src/gerar.py             tema aprovado -> fila/<AAAA-MM-DD_HHMM_tipo_temaid>/ (status aguardando_aprovacao);
                          posts em "refazer" ganham nova versão (arquivos com sufixo _vN p/ furar cache)
                          --verificar escreve trabalho=sim|nao no GITHUB_OUTPUT. Nunca edita temas.json.
@@ -44,7 +44,8 @@ Commits feitos pelo painel (token pessoal) disparam o gerar.yml; commits dos rob
 ## Situação atual
 - Central completa e testada localmente (dez/2026): pesquisa (modo banco), geração das 4 mídias, refazer sem IA (gera aviso), trava do validador no publicar, DRY_RUN, painel testado com backend falso (aprovar/recusar/editar tema, tema manual, aprovar post com edição de legenda/horário, pedir ajuste, agenda, celular).
 - **Não testado de verdade:** chamadas reais ao Claude, à API do GitHub e à Graph API (sem chaves no ambiente de desenvolvimento).
-- **Ainda não publicado.** O dono vai: criar conta/repositório público no GitHub, ativar o Pages (/docs), criar o token do painel, criar app na Meta, gerar o token de Página e cadastrar os Secrets. Guia: `LEIA-ME_PASSO_A_PASSO.md`.
+- **Modo grátis (dono escolheu, dez/2026): sem ANTHROPIC_API_KEY.** Tema manual sem IA usa `conteudo_manual` (texto do dono: cada linha = slide; texto = legenda). Não gastar tokens gerando conteúdo sem o dono pedir.
+- Publicado em github.com/lojaestilosaudavel-stack/instagram-automacao; painel em https://lojaestilosaudavel-stack.github.io/instagram-automacao/. Faltam Secrets IG_USER_ID/IG_ACCESS_TOKEN (Parte 4).
 - `config.yaml`: preenchido (Estilo Saudável, Belford Roxo - RJ, WhatsApp, cores do logo).
 
 ## Próximas melhorias pedidas pelo dono

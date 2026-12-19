@@ -72,6 +72,36 @@ def conteudo_do_banco(tema):
     return None
 
 
+def _cortar(texto, limite):
+    texto = " ".join(texto.split())
+    return texto if len(texto) <= limite else texto[:limite].rsplit(" ", 1)[0] + "…"
+
+
+def conteudo_manual(tema):
+    """Sem IA: monta o post com o título e o texto que o dono escreveu no painel.
+    Cada linha do texto vira um slide (carrossel/reel); o texto inteiro vira a legenda."""
+    titulo = (tema.get("titulo") or "").strip()
+    texto = (tema.get("descricao") or "").strip()
+    if not titulo:
+        return None
+    linhas = [l.strip(" -•\t") for l in texto.splitlines() if l.strip(" -•\t")]
+    tipo = tema.get("tipo", "imagem")
+    if tipo in ("carrossel", "reel"):
+        slides = [{"titulo": _cortar(titulo, 60), "texto": "Arraste para o lado 👉" if tipo == "carrossel" else ""}]
+        for linha in linhas[:9]:
+            if ":" in linha[:50]:
+                t, x = linha.split(":", 1)
+                slides.append({"titulo": _cortar(t, 60), "texto": _cortar(x, 160)})
+            else:
+                slides.append({"titulo": _cortar(linha, 60) if len(linha) <= 60 else "", "texto": "" if len(linha) <= 60 else _cortar(linha, 160)})
+        if len(slides) == 1:
+            slides.append({"titulo": "Fale com a gente", "texto": "Chame no WhatsApp da loja"})
+    else:
+        slides = [{"titulo": _cortar(titulo, 60), "texto": _cortar(linhas[0], 160) if linhas else ""}]
+    return {"tipo": tipo, "titulo": titulo, "slides": slides,
+            "legenda": texto or titulo, "hashtags": []}
+
+
 def obter_conteudo(cfg, tema, anterior=None, observacao=None):
     if ia.disponivel():
         try:
@@ -81,7 +111,7 @@ def obter_conteudo(cfg, tema, anterior=None, observacao=None):
         except Exception as e:  # noqa: BLE001
             print(f"  ⚠️  IA indisponível agora: {e}")
     if not anterior:
-        return conteudo_do_banco(tema)
+        return conteudo_do_banco(tema) or conteudo_manual(tema)
     return None
 
 
@@ -146,7 +176,7 @@ def gerar_tema(cfg, tema, ocupados):
         return False
     conteudo = obter_conteudo(cfg, tema)
     if not conteudo:
-        print(f"  ⚠️  Não consegui criar o conteúdo de: {tema['titulo']} (falta a chave da IA?)")
+        print(f"  ⚠️  Não consegui criar o conteúdo de: {tema['titulo']} (o tema precisa de um título)")
         return False
     conteudo["tipo"] = tema["tipo"] if not tema.get("conteudo_id") else conteudo["tipo"]
     pasta = comum.FILA / f"{quando:%Y-%m-%d_%H%M}_{conteudo['tipo']}_{tema['id']}"

@@ -40,6 +40,7 @@ hashtags_fixas: ["#produtosnaturais", "#vidasaudavel", "#suplementos", "#bemesta
 pesquisa:
   temas_por_rodada: 8          # quantos temas novos sugerir por semana
   arquivar_apos_dias: 21       # sugestões não respondidas somem da lista depois disso
+  repetir_banco_apos_dias: 60  # sem a chave da IA: depois de quantos dias um conteúdo pronto pode voltar
   # Assuntos que você gosta de ver no Instagram da loja
   assuntos_preferidos: ["chás e infusões", "rotina saudável", "alimentação natural", "novidades da loja", "dicas de uso dos produtos"]
   # Produtos que você quer divulgar mais (ex.: "Colágeno X", "Mel orgânico")

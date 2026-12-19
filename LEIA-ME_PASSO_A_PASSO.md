@@ -136,7 +136,11 @@ Você já tem Instagram **Comercial/Criador** ligado a uma **Página do Facebook
 
 ### 5.1 Chave da IA (recomendado — é ela que pesquisa os temas e escreve os posts)
 
-Sem esta chave o sistema funciona, mas só sugere os 16 conteúdos prontos que vieram no projeto.
+**Pode pular por enquanto (modo grátis).** Sem esta chave o sistema funciona assim:
+- os temas sugeridos vêm dos 16 conteúdos prontos do projeto (eles voltam a ser sugeridos depois de 60 dias);
+- em **Criar um tema seu**, você escreve o texto: ele vira a legenda e, no carrossel e no reel, cada linha vira um slide;
+- o botão **Pedir ajuste** não funciona (edite a legenda direto no post).
+Quando quiser mais automação, é só criar a chave abaixo.
 
 1. Acesse **console.anthropic.com** e crie uma conta (pode usar seu e-mail).
 2. Em **Billing (Cobrança)**, adicione um crédito pequeno (ex.: US$ 5 rendem muitas semanas).

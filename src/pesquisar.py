@@ -98,13 +98,21 @@ Responda SOMENTE com JSON neste formato:
     return novos
 
 
-def sugerir_do_banco(dados, quantidade):
-    """Sem IA: sugere conteúdos prontos do banco, alternando os formatos (carrossel, story, reel...)."""
-    ja = {t.get("conteudo_id") for t in dados["temas"]}
+def sugerir_do_banco(dados, quantidade, repetir_apos_dias=60):
+    """Sem IA: sugere conteúdos prontos do banco, alternando os formatos (carrossel, story, reel...).
+    Primeiro os nunca usados; quando acabam, repete os usados há mais de `repetir_apos_dias` dias."""
+    ultimo_uso = {}
+    for t in dados["temas"]:
+        if t.get("conteudo_id"):
+            ultimo_uso[t["conteudo_id"]] = max(ultimo_uso.get(t["conteudo_id"], ""), t.get("criado_em", ""))
+    limite = (date.today() - timedelta(days=repetir_apos_dias)).isoformat()
+    banco = comum.carregar_banco()
+    nunca = [c for c in banco if c["id"] not in ultimo_uso]
+    antigos = sorted((c for c in banco if c["id"] in ultimo_uso and ultimo_uso[c["id"]] < limite),
+                     key=lambda c: ultimo_uso[c["id"]])
     por_tipo = {}
-    for c in comum.carregar_banco():
-        if c["id"] not in ja:
-            por_tipo.setdefault(c["tipo"], []).append(c)
+    for c in nunca + antigos:
+        por_tipo.setdefault(c["tipo"], []).append(c)
     novos = []
     while len(novos) < quantidade and any(por_tipo.values()):
         for tipo in list(por_tipo):
@@ -134,7 +142,9 @@ def main():
             print(f"  ⚠️  Não foi possível usar a IA agora: {e}")
     if not novos:
         print("📚 Sugerindo conteúdos do banco pronto...")
-        novos = sugerir_do_banco(dados, quantidade)
+        novos = sugerir_do_banco(dados, quantidade, cfg.get("pesquisa", {}).get("repetir_banco_apos_dias", 60))
+        if not novos:
+            print("  ℹ️  Todos os conteúdos prontos foram usados recentemente. Crie temas seus no painel.")
 
     hoje = date.today().isoformat()
     for t in novos:

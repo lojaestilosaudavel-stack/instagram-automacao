@@ -199,6 +199,7 @@ function telaTemas() {
 
   <h2>✍️ Criar um tema seu</h2>
   <div class="card">${formTema({}, "novo")}
+    <p class="motivo">💡 Com a chave da IA, ela escreve o post a partir do título. Sem a chave, o post usa o seu texto: ele vira a legenda e, no carrossel e no reel, <b>cada linha vira um slide</b> (use "Título: texto" para separar). A imagem e o story mostram o título e a primeira linha.</p>
     <div class="botoes"><button class="b ok" data-acao="tema-novo">Criar e aprovar tema</button></div></div>
 
   <h2>✅ Temas aprovados</h2>
@@ -237,7 +238,7 @@ function cardTema(t) {
 function formTema(t, chave) {
   const opc = Object.entries(TIPOS).map(([v, n]) => `<option value="${v}" ${t.tipo === v ? "selected" : ""}>${n}</option>`).join("");
   return `<label>Título do tema</label><input name="titulo" value="${esc(t.titulo)}" placeholder="Ex.: 5 chás para o fim de tarde">
-    <label>O que abordar (opcional)</label><textarea name="descricao" style="min-height:70px" placeholder="Ex.: mostrar os chás que temos na loja e como preparar">${esc(t.descricao)}</textarea>
+    <label>Texto do post</label><textarea name="descricao" style="min-height:110px" placeholder="Ex.: Chegaram os chás da semana!&#10;Hibisco: ótimo gelado no verão&#10;Camomila: para o fim do dia">${esc(t.descricao)}</textarea>
     <div class="linha"><div><label>Formato</label><select name="tipo">${opc}</select></div>
     <div><label>Data desejada (opcional)</label><input type="date" name="data_sugerida" value="${esc(t.data_sugerida || "")}" min="${hojeISO()}"></div></div>`;
 }
